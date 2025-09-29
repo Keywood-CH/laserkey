@@ -1,513 +1,73 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="it">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>LaserKey — Personalizza il tuo Portachiavi</title>
-<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Configuratore Portachiavi - Keywood</title>
 <style>
-  .hidden { display: none; }
-  .file-input::-webkit-file-upload-button { visibility: hidden; }
+    body { font-family: Arial, sans-serif; background: #f9f9f9; margin: 0; padding: 20px; }
+    h1 { color: #333; }
+    .configurator { margin: 20px 0; padding: 20px; background: #fff; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    label { display: block; margin-top: 10px; }
+    select, input[type="text"], textarea { width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; }
+    button { margin-top: 20px; padding: 10px 20px; font-size: 16px; border: none; border-radius: 5px; background: #007bff; color: white; cursor: pointer; }
+    button:hover { background: #0056b3; }
+    form { margin-top: 40px; padding: 20px; background: #fff; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
 </style>
 </head>
-<body class="bg-gray-50 text-gray-800">
-  <header class="bg-amber-900 text-white p-4">
-    <div class="container mx-auto flex items-center justify-between">
-      <h1 class="text-xl font-bold">LaserKey — Portachiavi in legno personalizzabile</h1>
-      <nav class="space-x-4 text-sm">
-        <a href="#" class="underline">Home</a>
-        <a href="#customize" class="underline">Personalizza</a>
-        <a href="#checkout" class="underline">Checkout</a>
-      </nav>
-    </div>
-  </header>
+<body>
 
-  <main class="container mx-auto p-6">
-    <section id="customize" class="bg-white rounded-lg shadow p-6 mb-6">
-      <h2 class="text-2xl font-semibold mb-4">Personalizza il portachiavi</h2>
-      <p class="text-sm text-gray-600 mb-4">Prezzo base: <strong>4.90 CHF</strong>. Inserisci le tue opzioni qui sotto. Le immagini le sostituirai tu quando caricherai i file sul server.</p>
+<h1>Configura il tuo Portachiavi</h1>
 
-      <!-- Quantity -->
-      <div class="mb-4">
-        <label class="block font-medium mb-2">Quantità</label>
-        <input id="quantity" type="number" min="1" value="1" class="w-32 px-3 py-2 border rounded" />
-        <p class="text-xs text-gray-500 mt-1">Sconto: per ogni coppia (2 pezzi) -1.00 CHF sul totale.</p>
-      </div>
+<div class="configurator">
+    <label for="text">Testo Inciso:</label>
+    <input type="text" id="text" placeholder="Es. Nome o Iniziali">
 
-      <!-- Maker mark checkbox -->
-      <div class="mb-4">
-        <label class="inline-flex items-center cursor-pointer">
-          <input id="no-maker" type="checkbox" class="form-checkbox h-5 w-5 text-amber-700" />
-          <span class="ml-2">Non incidere marchio produttore (+2.00 CHF)</span>
-        </label>
-      </div>
+    <label for="color">Colore Portachiavi:</label>
+    <select id="color">
+        <option value="rosso">Rosso</option>
+        <option value="blu">Blu</option>
+        <option value="verde">Verde</option>
+        <option value="nero">Nero</option>
+    </select>
 
-      <!-- Shape selection -->
-      <div class="mb-4">
-        <label class="block font-medium mb-2">Forma</label>
-        <div class="flex gap-4">
-          <label class="p-3 border rounded cursor-pointer">
-            <input type="radio" name="shape" value="rect" checked class="mr-2" /> Rettangolare<br><small class="text-xs text-gray-500">(immagine: rect.png)</small>
-          </label>
-          <label class="p-3 border rounded cursor-pointer">
-            <input type="radio" name="shape" value="oval" class="mr-2" /> Ovale<br><small class="text-xs text-gray-500">(immagine: oval.png)</small>
-          </label>
-          <label class="p-3 border rounded cursor-pointer">
-            <input type="radio" name="shape" value="round" class="mr-2" /> Tondo<br><small class="text-xs text-gray-500">(immagine: round.png)</small>
-          </label>
-        </div>
-        <div id="shape-image" class="mt-3">
-          <!-- Placeholder images; replace with your own when deploying -->
-          <img id="shape-preview" src="https://via.placeholder.com/240x120?text=Rettangolare" alt="Preview" class="rounded shadow" />
-        </div>
-      </div>
+    <label for="material">Materiale:</label>
+    <select id="material">
+        <option value="legno">Legno</option>
+        <option value="metallo">Metallo</option>
+        <option value="pelle">Pelle</option>
+    </select>
 
-      <!-- Sides -->
-      <div class="mb-4">
-        <label class="block font-medium mb-2">Incisioni</label>
-        <label class="inline-flex items-center mr-4">
-          <input type="radio" name="sides" value="1" checked class="form-radio" /> <span class="ml-2">Un lato (stesso prezzo)</span>
-        </label>
-        <label class="inline-flex items-center">
-          <input type="radio" name="sides" value="2" class="form-radio" /> <span class="ml-2">Due lati (+0.90 CHF)</span>
-        </label>
-      </div>
-
-      <!-- Side 1 options -->
-      <div id="side-1" class="mb-4 p-4 border rounded bg-gray-50">
-        <h3 class="font-medium mb-2">Lato 1</h3>
-        <div class="mb-2">
-          <label class="inline-flex items-center mr-4">
-            <input name="type1" type="radio" value="text" checked class="form-radio" /> <span class="ml-2">Testo (incluso)</span>
-          </label>
-          <label class="inline-flex items-center mr-4">
-            <input name="type1" type="radio" value="logo" class="form-radio" /> <span class="ml-2">Logo / Disegno (+0.90 CHF)</span>
-          </label>
-          <label class="inline-flex items-center">
-            <input name="type1" type="radio" value="qr" class="form-radio" /> <span class="ml-2">Genera QR-code (+2.90 CHF)</span>
-          </label>
-        </div>
-
-        <!-- Text inputs -->
-        <div id="text-1" class="space-y-2">
-          <div>
-            <label class="block text-sm">Titolo (max 20 caratteri)</label>
-            <input id="t1-title" type="text" maxlength="20" class="w-full border px-2 py-1 rounded" placeholder="Es: Sofia" />
-          </div>
-          <div>
-            <label class="block text-sm">Riga 2 - Sottotitolo (max 30 caratteri)</label>
-            <input id="t1-line2" type="text" maxlength="30" class="w-full border px-2 py-1 rounded" />
-          </div>
-          <div>
-            <label class="block text-sm">Riga 3 (max 25 caratteri)</label>
-            <input id="t1-line3" type="text" maxlength="25" class="w-full border px-2 py-1 rounded" />
-          </div>
-        </div>
-
-        <!-- Logo upload -->
-        <div id="logo-1" class="hidden">
-          <label class="block text-sm mb-1">Carica file logo (pdf, jpg, jpeg, png, bmp, svg)</label>
-          <input id="logo-file-1" type="file" accept=".pdf,.jpg,.jpeg,.png,.bmp,.svg" class="border rounded p-1 w-full" />
-        </div>
-
-        <!-- QR options -->
-        <div id="qr-1" class="hidden">
-          <p class="text-sm text-gray-600 mb-2">Seleziona il contenuto del QR (compariranno campi aggiuntivi).</p>
-          <label class="block text-sm mb-1">Tipo contenuto</label>
-          <select id="qr-type-1" class="border rounded px-2 py-1 w-full mb-2">
-            <option value="">-- Seleziona --</option>
-            <option value="phone">Numero di telefono</option>
-            <option value="whatsapp">WhatsApp</option>
-            <option value="email">E-mail</option>
-            <option value="address">Indirizzo</option>
-            <option value="instagram">Instagram</option>
-            <option value="facebook">Facebook</option>
-            <option value="tiktok">TikTok</option>
-            <option value="youtube">YouTube</option>
-            <option value="website">Sito web</option>
-            <option value="custom">URL o altre informazioni</option>
-          </select>
-          <label class="block text-sm mb-1">Valore</label>
-          <input id="qr-val-1" type="text" class="border rounded px-2 py-1 w-full mb-2" placeholder="Inserisci numero, URL, testo..." />
-
-          <div class="flex items-start">
-            <input id="qr-terms-1" type="checkbox" class="form-checkbox mt-1 mr-2" />
-            <div class="text-sm">
-              <label for="qr-terms-1" class="font-medium">Ho preso visione e accetto</label>
-              <div class="text-xs text-gray-600">Il QR-Code sarà valido per un anno, il costo del rinnovo è facoltativo e pari a 2.90 CHF/anno. I campi inseriti verranno trattati nel rispetto della legge federale per la protezione dei dati: <em>RU 2022 491 RS 235.1</em>.</div>
-            </div>
-          </div>
-
-          <div class="mt-2">
-            <label class="inline-flex items-center">
-              <input id="qr-renew-1" type="checkbox" class="form-checkbox" /> <span class="ml-2 text-sm">Aggiungi rinnovo annuale (2.90 CHF)</span>
-            </label>
-          </div>
-        </div>
-      </div>
-
-      <!-- Side 2 (hidden by default) -->
-      <div id="side-2" class="mb-4 p-4 border rounded bg-gray-50 hidden">
-        <h3 class="font-medium mb-2">Lato 2</h3>
-        <div class="mb-2">
-          <label class="inline-flex items-center mr-4">
-            <input name="type2" type="radio" value="text" checked class="form-radio" /> <span class="ml-2">Testo (incluso)</span>
-          </label>
-          <label class="inline-flex items-center mr-4">
-            <input name="type2" type="radio" value="logo" class="form-radio" /> <span class="ml-2">Logo / Disegno (+0.90 CHF)</span>
-          </label>
-          <label class="inline-flex items-center">
-            <input name="type2" type="radio" value="qr" class="form-radio" /> <span class="ml-2">Genera QR-code (+2.90 CHF)</span>
-          </label>
-        </div>
-
-        <div id="text-2" class="space-y-2">
-          <div>
-            <label class="block text-sm">Titolo (max 20 caratteri)</label>
-            <input id="t2-title" type="text" maxlength="20" class="w-full border px-2 py-1 rounded" />
-          </div>
-          <div>
-            <label class="block text-sm">Riga 2 - Sottotitolo (max 30 caratteri)</label>
-            <input id="t2-line2" type="text" maxlength="30" class="w-full border px-2 py-1 rounded" />
-          </div>
-          <div>
-            <label class="block text-sm">Riga 3 (max 25 caratteri)</label>
-            <input id="t2-line3" type="text" maxlength="25" class="w-full border px-2 py-1 rounded" />
-          </div>
-        </div>
-
-        <div id="logo-2" class="hidden">
-          <label class="block text-sm mb-1">Carica file logo (pdf, jpg, jpeg, png, bmp, svg)</label>
-          <input id="logo-file-2" type="file" accept=".pdf,.jpg,.jpeg,.png,.bmp,.svg" class="border rounded p-1 w-full" />
-        </div>
-
-        <div id="qr-2" class="hidden">
-          <label class="block text-sm mb-1">Tipo contenuto</label>
-          <select id="qr-type-2" class="border rounded px-2 py-1 w-full mb-2">
-            <option value="">-- Seleziona --</option>
-            <option value="phone">Numero di telefono</option>
-            <option value="whatsapp">WhatsApp</option>
-            <option value="email">E-mail</option>
-            <option value="address">Indirizzo</option>
-            <option value="instagram">Instagram</option>
-            <option value="facebook">Facebook</option>
-            <option value="tiktok">TikTok</option>
-            <option value="youtube">YouTube</option>
-            <option value="website">Sito web</option>
-            <option value="custom">URL o altre informazioni</option>
-          </select>
-          <label class="block text-sm mb-1">Valore</label>
-          <input id="qr-val-2" type="text" class="border rounded px-2 py-1 w-full mb-2" />
-          <div class="flex items-start">
-            <input id="qr-terms-2" type="checkbox" class="form-checkbox mt-1 mr-2" />
-            <div class="text-sm">
-              <label for="qr-terms-2" class="font-medium">Ho preso visione e accetto</label>
-              <div class="text-xs text-gray-600">Il QR-Code sarà valido per un anno, il costo del rinnovo è facoltativo e pari a 2.90 CHF/anno. I campi inseriti verranno trattati nel rispetto della legge federale per la protezione dei dati: <em>RU 2022 491 RS 235.1</em>.</div>
-            </div>
-          </div>
-          <div class="mt-2">
-            <label class="inline-flex items-center">
-              <input id="qr-renew-2" type="checkbox" class="form-checkbox" /> <span class="ml-2 text-sm">Aggiungi rinnovo annuale (2.90 CHF)</span>
-            </label>
-          </div>
-        </div>
-      </div>
-
-      <!-- Add to cart / price summary -->
-      <div class="mt-4 border-t pt-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div>
-          <div class="text-sm text-gray-600">Totale previsto</div>
-          <div id="price" class="text-2xl font-bold">4.90 CHF</div>
-          <div id="price-break" class="text-xs text-gray-500 mt-1"></div>
-        </div>
-        <div class="flex gap-2">
-          <button id="add-cart" class="bg-amber-800 text-white px-4 py-2 rounded">Aggiungi al carrello</button>
-          <button id="buy-now" class="bg-green-600 text-white px-4 py-2 rounded">Acquista e procedi</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Cart & Checkout area -->
-    <section id="checkout" class="bg-white rounded-lg shadow p-6">
-      <h2 class="text-2xl font-semibold mb-4">Carrello / Checkout</h2>
-      <div id="cart-contents" class="mb-4">
-        <p class="text-sm text-gray-500">Nessun prodotto nel carrello.</p>
-      </div>
-
-      <div id="checkout-form" class="hidden">
-        <h3 class="font-medium mb-2">Dati di spedizione</h3>
-        <div class="grid md:grid-cols-2 gap-3 mb-3">
-          <input id="c-name" type="text" placeholder="Nome e cognome" class="border rounded p-2" />
-          <input id="c-address" type="text" placeholder="Indirizzo completo" class="border rounded p-2" />
-          <input id="c-email" type="email" placeholder="Email" class="border rounded p-2" />
-          <input id="c-phone" type="text" placeholder="Telefono" class="border rounded p-2" />
-        </div>
-
-        <h3 class="font-medium mb-2">Metodo di pagamento</h3>
-        <div class="mb-3">
-          <label class="inline-flex items-center mr-3"><input name="pay" type="radio" value="card" class="form-radio" checked /><span class="ml-2">Carta di credito / debito</span></label>
-          <label class="inline-flex items-center mr-3"><input name="pay" type="radio" value="apple" class="form-radio" /><span class="ml-2">Apple Pay</span></label>
-          <label class="inline-flex items-center mr-3"><input name="pay" type="radio" value="google" class="form-radio" /><span class="ml-2">Google Pay</span></label>
-          <label class="inline-flex items-center mr-3"><input name="pay" type="radio" value="twint" class="form-radio" /><span class="ml-2">Twint</span></label>
-          <label class="inline-flex items-center"><input name="pay" type="radio" value="paypal" class="form-radio" /><span class="ml-2">PayPal</span></label>
-        </div>
-
-        <div class="flex gap-2">
-          <button id="place-order" class="bg-blue-700 text-white px-4 py-2 rounded">Invia ordine (e-mail)</button>
-          <button id="clear-cart" class="bg-gray-200 px-4 py-2 rounded">Svuota carrello</button>
-        </div>
-
-        <p class="text-xs text-gray-500 mt-3">Nota: questa è una demo front-end. Senza integrazione server il pagamento non viene processato automaticamente. L'ordine verrà inviato via e-mail al venditore per la gestione manuale del pagamento e della produzione.</p>
-      </div>
-    </section>
-
-    <footer class="mt-6 text-center text-sm text-gray-500">
-      File di esempio generato per test. Modifica il campo <code>SELLER_EMAIL</code> nello script per ricevere gli ordini via e‑mail.
-    </footer>
-  </main>
+    <button id="buy-now">Acquista e procedi</button>
+</div>
 
 <script>
-// --- Configuration (change SELLER_EMAIL before deploying) ---
-const SELLER_EMAIL = 'tuoindirizzo@email.example';
+document.getElementById("buy-now").onclick = function() {
+    // Leggi i valori selezionati
+    const text = encodeURIComponent(document.getElementById("text").value);
+    const color = encodeURIComponent(document.getElementById("color").value);
+    const material = encodeURIComponent(document.getElementById("material").value);
 
-// Prices (CHF)
-const BASE_PRICE = 4.90;
-const TWO_SIDES_PRICE = 0.90;
-const LOGO_PRICE = 0.90;
-const QR_PRICE = 2.90;
-const QR_RENEWAL_PRICE = 2.90;
-const NO_MAKER_PRICE = 2.00;
-const PAIR_DISCOUNT = 1.00; // per ogni coppia di 2 pezzi
+    // Costruisci URL del carrello con parametri personalizzazione
+    let url = "https://keywood-ch.my-online.store/cart.htm?add=51481248";
 
-// Utility: format currency
-function fmt(v){ return v.toFixed(2) + ' CHF'; }
+    // Se vuoi passare i parametri al carrello (alcuni store li leggono da query string)
+    url += `&text=${text}&color=${color}&material=${material}`;
 
-// Elements
-const qtyEl = document.getElementById('quantity');
-const priceEl = document.getElementById('price');
-const priceBreakEl = document.getElementById('price-break');
-const noMakerEl = document.getElementById('no-maker');
-const sidesEls = document.getElementsByName('sides');
-const side2Section = document.getElementById('side-2');
-const addCartBtn = document.getElementById('add-cart');
-const buyNowBtn = document.getElementById('buy-now');
-const cartContents = document.getElementById('cart-contents');
-const checkoutForm = document.getElementById('checkout-form');
-const shapePreview = document.getElementById('shape-preview');
-
-// Show/hide side2 when needed
-function updateSideUI(){
-  const sides = Array.from(sidesEls).find(r=>r.checked).value;
-  if(sides === '2'){
-    side2Section.classList.remove('hidden');
-  } else {
-    side2Section.classList.add('hidden');
-  }
-}
-
-// Shape preview change
-document.querySelectorAll('input[name="shape"]').forEach(r=>{
-  r.addEventListener('change', ()=>{
-    const v = document.querySelector('input[name="shape"]:checked').value;
-    const map = { rect: 'Rettangolare', oval: 'Ovale', round: 'Tondo' };
-    shapePreview.src = 'https://via.placeholder.com/240x120?text=' + encodeURIComponent(map[v]);
-  });
-});
-
-// Show correct fields for side types
-function handleSideType(side){
-  const t = document.querySelector('input[name="type'+side+'"]:checked').value;
-  document.getElementById('text-'+side).classList.toggle('hidden', t!=='text');
-  document.getElementById('logo-'+side).classList.toggle('hidden', t!=='logo');
-  document.getElementById('qr-'+side).classList.toggle('hidden', t!=='qr');
-}
-
-// Attach listeners for side types
-['1','2'].forEach(side=>{
-  document.querySelectorAll('input[name="type'+side+'"]').forEach(r=>{
-    r.addEventListener('change', ()=>{ handleSideType(side); updatePrice(); });
-  });
-});
-
-// Update price calculation
-function updatePrice(){
-  const qty = Math.max(1, parseInt(qtyEl.value) || 1);
-  let totalBase = BASE_PRICE * qty;
-
-  // Pair discount: -1 CHF per pair (per 2 pcs)
-  const pairs = Math.floor(qty / 2);
-  const pairDiscount = pairs * PAIR_DISCOUNT;
-
-  // No maker mark
-  const noMaker = noMakerEl.checked ? NO_MAKER_PRICE : 0;
-
-  // two sides option
-  const sides = Array.from(sidesEls).find(r=>r.checked).value;
-  const twoSidesAdd = (sides === '2') ? TWO_SIDES_PRICE*qty : 0; // apply per unit? user requested "+0,90 chf" for two sides — treated per product
-  // For clarity: add 0.90 CHF per product when two sides selected
-
-  // Per-side extras
-  function sideExtra(side){
-    const sel = document.querySelector('input[name="type'+side+'"]:checked');
-    if(!sel) return 0;
-    if(sel.value === 'text') return 0;
-    if(sel.value === 'logo') return LOGO_PRICE*qty; // logo price per product
-    if(sel.value === 'qr') {
-      // QR price per product
-      let p = QR_PRICE*qty;
-      // renewal option per product (if checked)
-      const renew = document.getElementById('qr-renew-'+side);
-      if(renew && renew.checked) p += QR_RENEWAL_PRICE*qty;
-      return p;
-    }
-    return 0;
-  }
-
-  // For two sides, sideExtra will count both sides; ensure logo/qr prices apply per side per product.
-  let extras = noMaker + twoSidesAdd + sideExtra('1') + (sides==='2' ? sideExtra('2') : 0);
-
-  // Note: sideExtra added per product (multiplied by qty inside sideExtra)
-  const total = totalBase - pairDiscount + extras;
-
-  priceEl.textContent = fmt(total);
-  // Build price breakdown text
-  let breakdown = [];
-  breakdown.push(fmt(totalBase) + ' = base ' + fmt(BASE_PRICE) + ' × ' + qty + 'pz');
-  if(pairDiscount>0) breakdown.push('-' + fmt(pairDiscount) + ' coppie (-1 CHF per coppia)');
-  if(noMaker>0) breakdown.push('+ ' + fmt(noMaker) + ' Non incidere marchio');
-  if(twoSidesAdd>0) breakdown.push('+ ' + fmt(twoSidesAdd) + ' Incisione 2 lati');
-  // Per-side specifics (concise)
-  const t1 = document.querySelector('input[name="type1"]:checked').value;
-  if(t1==='logo') breakdown.push('+ ' + fmt(LOGO_PRICE*qty) + ' Lato1 logo');
-  if(t1==='qr') breakdown.push('+ ' + fmt(QR_PRICE*qty) + ' Lato1 QR' + (document.getElementById('qr-renew-1').checked ? ' (+renew)' : ''));
-  if(sides==='2'){
-    const t2 = document.querySelector('input[name="type2"]:checked').value;
-    if(t2==='logo') breakdown.push('+ ' + fmt(LOGO_PRICE*qty) + ' Lato2 logo');
-    if(t2==='qr') breakdown.push('+ ' + fmt(QR_PRICE*qty) + ' Lato2 QR' + (document.getElementById('qr-renew-2').checked ? ' (+renew)' : ''));
-  }
-  priceBreakEl.textContent = breakdown.join(' • ');
-}
-
-// Initialize listeners
-qtyEl.addEventListener('input', updatePrice);
-noMakerEl.addEventListener('change', updatePrice);
-Array.from(sidesEls).forEach(r=> r.addEventListener('change', ()=>{ updateSideUI(); updatePrice(); }));
-document.querySelectorAll('input[name="type1"]').forEach(i=> i.addEventListener('change', ()=> handleSideType('1')));
-document.querySelectorAll('input[name="type2"]').forEach(i=> i.addEventListener('change', ()=> handleSideType('2')));
-document.getElementById('qr-renew-1').addEventListener('change', updatePrice);
-document.getElementById('qr-renew-2').addEventListener('change', updatePrice);
-
-// add to cart logic (stored in localStorage for demo)
-function getCart(){ return JSON.parse(localStorage.getItem('lk_cart')||'[]'); }
-function saveCart(c){ localStorage.setItem('lk_cart', JSON.stringify(c)); }
-
-function buildItem(){
-  const qty = Math.max(1, parseInt(qtyEl.value)||1);
-  const shape = document.querySelector('input[name="shape"]:checked').value;
-  const sides = Array.from(sidesEls).find(r=>r.checked).value;
-  const noMaker = noMakerEl.checked;
-  const type1 = document.querySelector('input[name="type1"]:checked').value;
-  const type2 = document.querySelector('input[name="type2"]:checked') ? document.querySelector('input[name="type2"]:checked').value : 'text';
-  // collect text inputs
-  const item = {
-    qty, shape, sides, noMaker,
-    side1: { type: type1, title: document.getElementById('t1-title').value || '', line2: document.getElementById('t1-line2').value || '', line3: document.getElementById('t1-line3').value || '', qrType: document.getElementById('qr-type-1').value||'', qrVal: document.getElementById('qr-val-1').value||'', qrTerms: document.getElementById('qr-terms-1').checked, qrRenew: document.getElementById('qr-renew-1').checked },
-    side2: { type: type2, title: document.getElementById('t2-title').value || '', line2: document.getElementById('t2-line2').value || '', line3: document.getElementById('t2-line3').value || '', qrType: document.getElementById('qr-type-2').value||'', qrVal: document.getElementById('qr-val-2').value||'', qrTerms: document.getElementById('qr-terms-2').checked, qrRenew: document.getElementById('qr-renew-2').checked }
-  };
-  // compute price by reading displayed price (safe fallback to calculation function)
-  item.total = priceEl.textContent;
-  return item;
-}
-
-function renderCart(){
-  const cart = getCart();
-  if(cart.length===0){
-    cartContents.innerHTML = '<p class="text-sm text-gray-500">Nessun prodotto nel carrello.</p>';
-    checkoutForm.classList.add('hidden');
-  } else {
-    let html = '<ul class="space-y-3">';
-    cart.forEach((it,i)=>{
-      html += '<li class="border p-3 rounded flex justify-between items-center">';
-      html += '<div><strong>Portachiavi</strong> × '+it.qty+'<div class="text-xs text-gray-600">'+(it.shape)+' • '+(it.sides)+' lato/i</div></div>';
-      html += '<div><div class="text-sm font-semibold">'+it.total+'</div><div class="text-xs mt-1"><button data-i="'+i+'" class="remove text-red-600 underline">Rimuovi</button></div></div>';
-      html += '</li>';
-    });
-    html += '</ul>';
-    html += '<div class="mt-3 text-sm text-gray-600">Puoi procedere con l\'acquisto per inviare l\'ordine via e-mail.</div>';
-    cartContents.innerHTML = html;
-    checkoutForm.classList.remove('hidden');
-    // remove handlers
-    document.querySelectorAll('.remove').forEach(btn=> btn.addEventListener('click', e=>{ const i=parseInt(e.target.dataset.i); const c=getCart(); c.splice(i,1); saveCart(c); renderCart(); }));
-  }
-}
-
-// Add to cart
-addCartBtn.addEventListener('click', ()=>{
-  // Basic validation: if QR selected, terms must be checked
-  const t1 = document.querySelector('input[name="type1"]:checked').value;
-  if(t1==='qr' && !document.getElementById('qr-terms-1').checked){ alert('Per il QR-code lato 1 devi accettare i termini.'); return; }
-  const sides = Array.from(sidesEls).find(r=>r.checked).value;
-  if(sides==='2'){
-    const t2 = document.querySelector('input[name="type2"]:checked').value;
-    if(t2==='qr' && !document.getElementById('qr-terms-2').checked){ alert('Per il QR-code lato 2 devi accettare i termini.'); return; }
-  }
-  const cart = getCart();
-  cart.push(buildItem());
-  saveCart(cart);
-  renderCart();
-  alert('Prodotto aggiunto al carrello.');
-});
-
-// Buy now -> add to cart and jump to checkout
-buyNowBtn.addEventListener('click', ()=>{
-  addCartBtn.click();
-  window.location.hash = '#checkout';
-  renderCart();
-});
-
-// Place order -> send email via mailto: (demo fallback)
-document.getElementById('place-order').addEventListener('click', ()=>{
-  const cart = getCart();
-  if(cart.length===0){ alert('Carrello vuoto.'); return; }
-  // Basic validation for checkout fields
-  const name = document.getElementById('c-name').value.trim();
-  const address = document.getElementById('c-address').value.trim();
-  const email = document.getElementById('c-email').value.trim();
-  if(!name || !address || !email){ alert('Compila nome, indirizzo e email per procedere.'); return; }
-  // build order body
-  let body = 'Nuovo ordine da sito LaserKey%0A%0A';
-  body += 'Cliente: ' + encodeURIComponent(name) + '%0A';
-  body += 'Email: ' + encodeURIComponent(email) + '%0A';
-  body += 'Telefono: ' + encodeURIComponent(document.getElementById('c-phone').value.trim()) + '%0A';
-  body += 'Indirizzo: ' + encodeURIComponent(address) + '%0A%0A';
-  body += '=== Dettagli carrello ===%0A';
-  cart.forEach((it,idx)=>{
-    body += 'Prodotto #' + (idx+1) + '%0A';
-    body += '- Quantità: ' + it.qty + '%0A';
-    body += '- Forma: ' + it.shape + '%0A';
-    body += '- Lati incisione: ' + it.sides + '%0A';
-    body += '- Non incidere marchio: ' + (it.noMaker ? 'Sì' : 'No') + '%0A';
-    body += '- Lato1: ' + it.side1.type + ' • Titolo: ' + encodeURIComponent(it.side1.title) + '%0A';
-    if(it.sides==='2') body += '- Lato2: ' + it.side2.type + ' • Titolo: ' + encodeURIComponent(it.side2.title) + '%0A';
-    body += '- Totale stimato: ' + encodeURIComponent(it.total) + '%0A%0A';
-  });
-  body += 'Metodo di pagamento scelto: ' + encodeURIComponent(document.querySelector('input[name="pay"]:checked').value) + '%0A%0A';
-  body += 'Invia questo ordine e attendi istruzioni per il pagamento. (Demo front-end)';
-  // open mail client with mailto
-  const mailto = 'mailto:' + encodeURIComponent(SELLER_EMAIL) + '?subject=' + encodeURIComponent('Nuovo ordine LaserKey') + '&body=' + body;
-  window.location.href = mailto;
-});
-
-// Clear cart
-document.getElementById('clear-cart').addEventListener('click', ()=>{ if(confirm('Svuotare il carrello?')){ saveCart([]); renderCart(); }});
-
-// Initial setup
-updateSideUI();
-handleSideType('1');
-handleSideType('2');
-updatePrice();
-renderCart();
+    window.location.href = url;
+};
 </script>
+
+<form id="contact-form" action="mailto:keywood@mail.ch" method="post" enctype="text/plain">
+    <h2>Contattaci</h2>
+    <label for="name">Nome:</label>
+    <input type="text" id="name" name="name" required>
+    
+    <label for="message">Messaggio:</label>
+    <textarea id="message" name="message" required></textarea>
+    
+    <button type="submit">Invia</button>
+</form>
 
 </body>
 </html>
